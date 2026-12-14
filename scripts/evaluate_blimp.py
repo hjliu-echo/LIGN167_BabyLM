@@ -1,100 +1,158 @@
-"""Score all 67 BLiMP paradigms with the recovered project's sentence scorer.
+"""Score a checkpoint on 67 BLiMP tasks and the 63-task subset."""
 
-This standalone driver accepts saved model checkpoints from the repackaged
-training script or compatible original project checkpoints. The exact
-original final-task evaluation notebooks were not available.
-"""
 import argparse
 import csv
 import json
-from pathlib import Path, PurePosixPath
-from zipfile import ZipFile
-from common import CONFIG
+from pathlib import Path
 
-def load_blimp(path):
-    tasks = {}
-    with ZipFile(path) as archive:
-        for entry in archive.namelist():
-            name = PurePosixPath(entry)
-            if name.suffix != ".jsonl" or name.name.startswith(".") or "__MACOSX" in name.parts:
-                continue
-            uid = name.stem
-            rows = [json.loads(line) for line in archive.read(entry).splitlines() if line.strip()]
-            assert uid not in tasks and len(rows) == len({str(r["pairID"]) for r in rows}) == 1000
-            assert all(r["UID"] == uid and r["sentence_good"] and r["sentence_bad"] for r in rows)
-            assert len({r["linguistics_term"] for r in rows}) == 1
-            tasks[uid] = rows
-    assert len(tasks) == 67 and sum(map(len, tasks.values())) == 67000
-    return dict(sorted(tasks.items()))
+import common  # noqa: F401
+import numpy as np
+import torch
+from tokenizers import Tokenizer
+
+from corpora import load_blimp
+from data import BLIMP_IDS, file_sha256, fss_json
+from model import GPT2ProjectConfig
+from optimizers import build_gpt2_scheme
+from scoring import score_monitor, score_pairs
+
+
+def save_table(path, records):
+    with path.open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(records[0]))
+        writer.writeheader()
+        writer.writerows(records)
+
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--checkpoint", type=Path, required=True)
-    ap.add_argument("--assets", type=Path, required=True)
-    ap.add_argument("--blimp-zip", type=Path, required=True)
-    ap.add_argument("--output", type=Path, required=True)
+    ap.add_argument("--assets", type=Path, default=Path("data/processed"))
+    ap.add_argument(
+        "--blimp", "--blimp-zip", type=Path, default=Path("data/raw/blimp.zip")
+    )
+    ap.add_argument("--output", type=Path)
+    ap.add_argument(
+        "--device",
+        choices=["cpu", "cuda"],
+        default="cuda" if torch.cuda.is_available() else "cpu",
+    )
     ap.add_argument("--batch-size", type=int, default=8)
+    ap.add_argument("--limit-pairs", type=int, help="For smoke tests only, per task")
     args = ap.parse_args()
-    if args.output.exists() and any(args.output.iterdir()):
-        ap.error("Choose a new, empty output folder")
-    import torch
-    import numpy as np
-    from tokenizers import Tokenizer
-    from gpt2_gpu_pilot import digest_file
-    from gpt2_project import GPT2ProjectConfig
-    from gpt2_part1_adapters import build_gpt2_scheme
-    from evaluate_gpt2_pilot import BLIMP_EVAL_IDS, sentence_log_probs
-
-    asset = CONFIG["frozen_assets"]
-    assert digest_file(args.blimp_zip) == asset["blimp_zip_sha256"], "Wrong BLiMP archive"
-    assert digest_file(args.assets / "tokenizer.json") == asset["tokenizer_sha256"]
-    tokenizer = Tokenizer.from_file(str(args.assets / "tokenizer.json"))
-    bos = tokenizer.token_to_id("<|bos|>")
-    pad = tokenizer.token_to_id("<|pad|>")
-    assert tokenizer.get_vocab_size() == 16384 and bos is not None and pad is not None
-    if not torch.cuda.is_available() or not torch.cuda.is_bf16_supported():
-        raise RuntimeError("Use a CUDA GPU with BF16 support, as in the original evaluation.")
-    device = torch.device("cuda")
-    checkpoint = torch.load(args.checkpoint, map_location="cpu", weights_only=True, mmap=True)
-    cfg = GPT2ProjectConfig(**checkpoint["model_config"])
-    spec = checkpoint["parametrization_spec"]
-    model = build_gpt2_scheme(cfg, spec["scheme"], spec["seed"], spec["base_width"],
-                              device, initialize_scaling=False)
-    assert model.parametrization_spec == spec
-    model.load_state_dict(checkpoint["model"])
-    step = int(checkpoint["step"])
-    del checkpoint
+    if args.limit_pairs is not None and not 1 <= args.limit_pairs <= 1000:
+        ap.error("Choose 1–1000 pairs per task.")
+    if args.batch_size < 1:
+        ap.error("Batch size must be positive.")
+    torch.set_num_threads(2)
+    device = torch.device(args.device)
+    precision = (
+        "bf16" if device.type == "cuda" and torch.cuda.is_bf16_supported() else "fp32"
+    )
+    ckpt = torch.load(args.checkpoint, map_location="cpu", weights_only=True, mmap=True)
+    cfg = GPT2ProjectConfig(**ckpt["model_config"])
+    spec = ckpt["parametrization_spec"]
+    tokfile = args.assets / "tokenizer.json"
+    tokenizer = Tokenizer.from_file(str(tokfile))
+    if tokenizer.get_vocab_size() != cfg.vocab_size or ckpt.get(
+        "tokenizer_sha256", file_sha256(tokfile)
+    ) != file_sha256(tokfile):
+        raise ValueError(
+            "Provide the tokenizer used to train this checkpoint via --assets."
+        )
+    model = build_gpt2_scheme(
+        cfg,
+        spec["scheme"],
+        spec["seed"],
+        spec["base_width"],
+        device,
+        initialize_scaling=False,
+    )
+    model.load_state_dict(ckpt.pop("model"))
     model.eval()
-    tasks = load_blimp(args.blimp_zip)
-    assert set(BLIMP_EVAL_IDS) <= set(tasks)
-    args.output.mkdir(parents=True, exist_ok=True)
+    tasks = load_blimp(args.blimp)
+    full = args.limit_pairs in (None, 1000)
+    out = args.output or args.checkpoint.parent / (
+        ("blimp_" if full else "smoke_") + args.checkpoint.stem
+    )
+    out.mkdir(exist_ok=True, parents=True)
+    summary = dict(
+        scheme=spec["scheme"],
+        seed=spec["seed"],
+        step=ckpt["step"],
+        epoch=ckpt.get("epoch"),
+        tiny=ckpt.get("tiny", False),
+        precision=precision,
+        batch_size=args.batch_size,
+        full_dataset=full,
+        checkpoint_sha256=file_sha256(args.checkpoint),
+    )
+    replay = args.checkpoint.parent / f"monitor_{ckpt['step']}.json"
+    if replay.exists():
+        prior = json.loads(replay.read_text())
+        selected = {}
+        for uid, decisions in prior.items():
+            by_id = {str(row["pairID"]): row for row in tasks[uid]}
+            selected[uid] = [by_id[i] for i in decisions]
+        new = score_monitor(
+            model, tokenizer, selected, device, precision, args.batch_size
+        )
+        summary["monitor_pair_agreement"] = float(
+            np.mean(
+                [new[u][i] == v for u, task in prior.items() for i, v in task.items()]
+            )
+        )
     records = []
     for uid, rows in tasks.items():
-        sentences = [s for row in rows for s in (row["sentence_good"], row["sentence_bad"])]
-        scores, lengths = sentence_log_probs(
-            model, tokenizer, sentences, bos, pad, cfg.context_length,
-            device, "bf16", args.batch_size)
-        margins = scores[::2] - scores[1::2]
+        rows = rows[: args.limit_pairs]
+        margins, lengths = score_pairs(
+            model, tokenizer, rows, device, precision, args.batch_size
+        )
         raw = rows[0]["linguistics_term"]
-        phenomenon = "argument_structure" if raw == "s-selection" else raw
-        records.append({"UID": uid, "phenomenon": phenomenon, "pairs": len(rows),
-            "correct": int(np.count_nonzero(margins > 0)),
-            "ties": int(np.count_nonzero(margins == 0)),
-            "accuracy": float(np.mean(margins > 0)),
-            "mean_margin": float(margins.mean()),
-            "sentences_over_context": int(np.count_nonzero(lengths > cfg.context_length))})
-        print(uid, records[-1]["accuracy"], flush=True)
-    with (args.output / "task_scores.csv").open("w", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(records[0]))
-        writer.writeheader()
-        writer.writerows(records)
-    summary = {"scheme": spec["scheme"], "seed": spec["seed"], "step": step,
-               "checkpoint_sha256": digest_file(args.checkpoint),
-               "full_67_accuracy": sum(r["correct"] for r in records) / 67000,
-               "new_63_accuracy": sum(r["correct"] for r in records if r["UID"] not in BLIMP_EVAL_IDS) / 63000,
-               "n_tasks": len(records), "n_pairs": sum(r["pairs"] for r in records)}
-    (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
-    print(summary)
+        group = "argument_structure" if raw == "s-selection" else raw
+        records.append(
+            dict(
+                UID=uid,
+                phenomenon=group,
+                pairs=len(rows),
+                correct=int((margins > 0).sum()),
+                ties=int((margins == 0).sum()),
+                accuracy=float((margins > 0).mean()),
+                mean_margin=float(margins.mean()),
+                sentences_over_context=int((lengths > cfg.context_length).sum()),
+            )
+        )
+        if len(records) % 5 == 0:
+            print(f"{len(records)}/67", flush=True)
+
+    def aggregate(rows):
+        n = sum(r["pairs"] for r in rows)
+        correct = sum(r["correct"] for r in rows)
+        return dict(tasks=len(rows), pairs=n, correct=correct, accuracy=correct / n)
+
+    groups = [
+        dict(phenomenon=g, **aggregate([r for r in records if r["phenomenon"] == g]))
+        for g in sorted({r["phenomenon"] for r in records})
+    ]
+    summary.update(
+        n_tasks=len(records),
+        n_pairs=aggregate(records)["pairs"],
+        n_phenomena=len(groups),
+    )
+    if full:
+        summary.update(
+            full_67_accuracy=aggregate(records)["accuracy"],
+            new_63_accuracy=aggregate(
+                [r for r in records if r["UID"] not in BLIMP_IDS]
+            )["accuracy"],
+        )
+    else:
+        summary.update(sample_accuracy=aggregate(records)["accuracy"])
+    save_table(out / "task_scores.csv", records)
+    save_table(out / "phenomenon_scores.csv", groups)
+    fss_json(out / "summary.json", summary)
+    print(json.dumps(summary, indent=2))
+
 
 if __name__ == "__main__":
     main()

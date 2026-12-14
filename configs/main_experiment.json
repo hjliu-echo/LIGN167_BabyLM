@@ -1,34 +1,126 @@
 {
-  "description": "Final 2x2 recipe reported in the ACL draft (Tasks 40, 41, 46). The convenience runner is reconstructed from the earlier Task 33 source snapshot, not the original final notebooks.",
-  "seeds": [11, 22, 33],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
   "schemes": {
-    "sp_adamw": {"adam_lr": 0.00015, "muon_lr": null},
-    "sp_muon": {"adam_lr": 0.00015, "muon_lr": 0.005},
-    "mup_adamw": {"adam_lr": 0.0009, "muon_lr": null},
-    "mup_muon": {"adam_lr": 0.0009, "muon_lr": 0.005}
-  },
-  "model": {
-    "vocab_size": 16384, "layers": 12, "width": 768, "heads": 12,
-    "ff_width": 3072, "base_width": 128, "context_length": 256,
-    "position_capacity": 1024, "untied_embeddings": true, "parameters": 111008256
+    "mup_adamw": {
+      "learning_rate": 0.0009,
+      "muon_lr": 0.02,
+      "fused_adamw": true,
+      "peak_group_lrs": [
+        0.00015,
+        0.0009,
+        0.0009
+      ]
+    },
+    "mup_muon": {
+      "learning_rate": 0.0009,
+      "muon_lr": 0.005,
+      "fused_adamw": false,
+      "peak_group_lrs": [
+        0.005,
+        0.0025,
+        0.0009,
+        0.0009
+      ]
+    },
+    "sp_adamw": {
+      "learning_rate": 0.00015,
+      "muon_lr": 0.02,
+      "fused_adamw": true,
+      "peak_group_lrs": [
+        0.00015,
+        0.00015
+      ]
+    },
+    "sp_muon": {
+      "learning_rate": 0.00015,
+      "muon_lr": 0.005,
+      "fused_adamw": false,
+      "peak_group_lrs": [
+        0.005,
+        0.0025,
+        0.00015,
+        0.00015
+      ]
+    }
   },
   "training": {
-    "epochs": 5, "updates_per_epoch": 1816, "updates": 9080,
-    "tokens_per_epoch": 14873734, "target_token_presentations": 74368670,
-    "global_batch_size": 32, "micro_batch_size": 8, "warmup_steps": 91,
-    "warmup_ratio": 0.01, "minimum_lr_ratio": 0.25, "weight_decay": 0.05,
-    "dropout": 0.1, "embedding_dropout": 0.1, "attention_dropout": 0.1,
-    "clip_norm": 1.0, "adam_betas": [0.9, 0.999], "adam_eps": 1e-8,
-    "precision": "bf16", "order": "mix", "runtime_seed": 404
+    "width": 768,
+    "layers": 12,
+    "base_width": 128,
+    "order": "mix",
+    "epochs": 5,
+    "micro_batch_size": 8,
+    "eval_batch_size": 8,
+    "dropout": 0.1,
+    "embedding_dropout": 0.1,
+    "attention_dropout": 0.1,
+    "weight_decay": 0.05,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_eps": 1e-08,
+    "warmup_ratio": 0.01,
+    "minimum_lr_ratio": 0.25,
+    "clip_norm": 1.0,
+    "runtime_seed": 404
   },
-  "evaluation": {"blimp_epochs": [3, 4, 5], "validation_interval_epochs": 0.2, "nll_threshold": 4.8},
-  "frozen_assets": {
-    "asset_id": "a42987ea3051d68a",
-    "bundle_sha256": "928c41f04579c261087ec5e5c05c217993b41a57fcc39ff4b3c4afb56ca4f066",
-    "file_manifest_sha256": "629b658702bf141a82f990dd0c9b16af54d8f6a5482f8ce044382d8093a59127",
-    "tokenizer_sha256": "fd3ec1c21da10a67a462cc08cfb48162b0d5fd235dfddcb1e6fd9ee95228affc",
-    "schedules_sha256": "ab7cd5b91bd63468e341c102e29fb06465ec296824f86524f77cb4054d57d82f",
-    "observations_sha256": "fa5121fd80ed49f3f28118aa4bffed7b73d329531ec1659eb46176c1ae8aca50",
-    "blimp_zip_sha256": "172a1a714d72e72a89e8384dd531483f3d0f8a9aee3d33dccaf7992d8cecbb73"
-  }
+  "data": {
+    "vocab_size": 16384,
+    "context_length": 256,
+    "sequences_per_update": 32,
+    "epochs": 5,
+    "validation_tokens_per_pool": 131072,
+    "observations_per_pool": 512,
+    "data_seed": 20261115,
+    "order_seed": 202,
+    "eval_seed": 303
+  },
+  "dev_steps": [
+    0,
+    1,
+    4,
+    16,
+    32,
+    64,
+    91,
+    128,
+    256,
+    363,
+    512,
+    726,
+    908,
+    1090,
+    1453,
+    1816,
+    2179,
+    2542,
+    2906,
+    3269,
+    3632,
+    3995,
+    4358,
+    4722,
+    5085,
+    5448,
+    5811,
+    6174,
+    6538,
+    6901,
+    7264,
+    7627,
+    7990,
+    8354,
+    8717,
+    9080
+  ],
+  "full_blimp_epochs": [
+    3,
+    4,
+    5
+  ]
 }

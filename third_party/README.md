@@ -1,4 +1,4 @@
-The vendored `src/muon_upstream.py` was embedded in the original Task 33
+The vendored `src/muon_upstream.py` was embedded in the original Task 46
 notebook. The project's recorded upstream source is
 https://github.com/KellerJordan/Muon/tree/f98f1cacc0263b04290753e32be8d498c1efc806
 and the recorded SHA-256 is

@@ -1,0 +1,291 @@
+{
+  "status": "PASS",
+  "asset_id": "a42987ea3051d68a",
+  "schema": "full_strict_small_v1",
+  "fingerprint": {
+    "version": "full-strict-small-repack-ctx256-gb32-5ep-v1",
+    "config": {
+      "vocab_size": 16384,
+      "context_length": 256,
+      "sequences_per_update": 32,
+      "epochs": 5,
+      "validation_tokens_per_pool": 131072,
+      "observations_per_pool": 512,
+      "data_seed": 20261115,
+      "order_seed": 202,
+      "eval_seed": 303
+    },
+    "inputs": {
+      "upstream_archive": "1337771192c61fa38c7eca2ef535f568c19270789b114fe7c60fe23e4314ab57",
+      "babylm_10M/aochildes": "5ee5da81b84f7f1403e21567148e16ea257b2fd043a9cbabf78c3ab846c56cbe",
+      "babylm_10M/bnc_spoken": "8a61705cf790393afbc3cd4476f6f1aa788aa6eca8344fa3bc2d0664671b0a19",
+      "babylm_10M/switchboard": "637713b8a5bb960dec7b581166213e72ec270c2002807219595b41e94ca9e077",
+      "babylm_10M/open_subtitles": "8ce0277990b9977ba3242b865fdd496e7fb94fa9531674a2721f9a4c11abbc3a",
+      "babylm_10M/qed": "3a719f6cb17833bef5c94211c35cc9b5c748870d12a90645d7c36953c1f15453",
+      "babylm_10M/cbt": "e609e599b1a2d090a3d2efd64652efd2121219d433639a918ce98516a05585c7",
+      "babylm_10M/children_stories": "a54fb0c4012b5a604a7906328935dd0d4ddea19e9c4a94e340e14f43bec4b924",
+      "babylm_10M/gutenberg": "224ec9dae0be9f754a91b2ab04e3425fb680226a8d406615e1e0145b9443fede",
+      "babylm_10M/wikipedia": "ac4d035b9929bd53bdcc15eef85eb1edc8a83924d550b0db515f36ab44d40a03",
+      "babylm_10M/simple_wikipedia": "dcafb12e5d3cd123f23dc7f0dac7d89214a07a9f627c9bf2397477e3c4518e66",
+      "babylm_dev/aochildes": "1ad5434489dea06d5102fc279a20d227610e0e502a0e1fedca1859aa44429a0f",
+      "babylm_dev/bnc_spoken": "1870e50da2f38ebfada7180fbd43f5de53abd5ad8d97eb91a897b2ac30b5cb40",
+      "babylm_dev/switchboard": "79af957ba53629be2fb9db09ff012f400198573a7750c9d3aded173d7fcfba46",
+      "babylm_dev/open_subtitles": "72ee06e6fcbdb01b845c465be7da4089f373ac96bc3e3216e139ccca7fe92369",
+      "babylm_dev/qed": "b63cff571fdac95a414ae4c87b1858ea6a1ec45b8a82172cffdf7edc005b62ec",
+      "babylm_dev/cbt": "b28c46bb0986a04943f2eac750b367fda372d43b9ca521789fa0a493888cd100",
+      "babylm_dev/children_stories": "392db320a3939432fd046a36a91139a6bfaf0d9caae62fcee9dd688217ff6032",
+      "babylm_dev/gutenberg": "db3f656221328d1695873a550d2f59c090f422bb1254479daa427fc3474d90a3",
+      "babylm_dev/wikipedia": "d9e60b3c417df025e2aed3c7218abccf9306833f97f8ad65f01e9e4fe7e9df50",
+      "babylm_dev/simple_wikipedia": "0c34a5dc22991635b4d49863ca6eb114c4f70e3e4d52e0aa21bf96150d513d55",
+      "babylm_test/aochildes": "f68b74ebe795924ed21c28f89468cb3594321f3b21aeecaf5cd7482262bc741d",
+      "babylm_test/bnc_spoken": "26a82fe3affc56706fb043c768fe722344fa77bb79fa3ce0dfe0d6577eadcea5",
+      "babylm_test/switchboard": "1939d1486b6acc17f63f709c9636c6afa4698ca7b1b394fd8ca14a0d6af22a7e",
+      "babylm_test/open_subtitles": "8353512dbff4c2fcfa1c2611bf0789970fae489eb61aec9374f806e295d8daf8",
+      "babylm_test/qed": "adf32477357fda143c81fa7d649b6c4cd9357cba202ba9a723a5dfa16bdcd835",
+      "babylm_test/cbt": "0d6896ce5ef334f64cf35bef819bd447904a823b0f6a14b6e9a838dd71b7382c",
+      "babylm_test/children_stories": "f6f287b2d934a9803087f6181eec37401cd076897adcfb4470eb966874dab752",
+      "babylm_test/gutenberg": "961780841a8b7fb47d5d707f2843be9701c6775f8ef2c0a19900f7f1c221678f",
+      "babylm_test/wikipedia": "461969c76a828e011313cc39e7e2e7a2acf8bcfac13cb5ef5ec21e341d6678b0",
+      "babylm_test/simple_wikipedia": "49a8e33abc4890b3a99576c2b439726918d1f5a40037aa2483e3cd8a6f13c1d5",
+      "regular_plural_subject_verb_agreement_1": {
+        "raw": "1a18d94062c8e792c0a200a3b00dff0e051a92bb084c05e9b5e5c73bee32a620",
+        "split": "312d35dbe98c95b50dc8cf1926064154b3f09e47cd8f856c885424748e3c2150"
+      },
+      "distractor_agreement_relative_clause": {
+        "raw": "854728b6db8f23f12583f7332b654835351eaedb50783e6f2a3bf6c101b8c422",
+        "split": "d48ae19744c71d716973bdf0f1e4377516bf37883da58157ed0ab762a914a3a8"
+      },
+      "determiner_noun_agreement_1": {
+        "raw": "f48065fd760d0fd1a895012860d38bdf3c2ac115cd221e521684cc430c0f1855",
+        "split": "0c60aea066404b6fd3006b9a3a1a7391a8fa665f0d197da0de926886d253481e"
+      },
+      "anaphor_number_agreement": {
+        "raw": "05c16b8bfe4feb5b3552dc2c53d1742ce0c91d9a1c896684335bdddd4373cc9b",
+        "split": "48eb2327bb8faadebebd8a7db60171e9893df95b89d473fdacb7eab9e143585b"
+      }
+    },
+    "code_hashes": {
+      "shared_text_helpers.py": "7435f10587d04a8bec855e2d97eb1cc947d8139ad15d54c5a7cbd71a7dca23c2",
+      "full_strict_small_assets.py": "6344abe046fc390dfec10ad4ffd162e9dd878231368d7d030ade39e03dca352a"
+    },
+    "tokenizers": "0.21.4",
+    "numpy": "2.4.6",
+    "cleaning": "Remove empty and within-line exact normalized BLiMP substrings; preserve natural repeated train lines; official splits unchanged. No blanket dev/test-line deletion.",
+    "lineage": {
+      "parent_asset_id": "c5255a296823f730",
+      "parent_bundle_sha256": "e9e06554115fc2cc7867d68a36492145b78d06a306c1644e8258f36078812a0c",
+      "parent_file_manifest_sha256": "77512c15a3bf0f2f3c2d0834d8ac484a5261b39a9a3dbbfe44e8f3c312bae770",
+      "transformation": "Repack identical train/dev target streams as 32x256; remap the same observation targets to new sequence boundaries.",
+      "tokenizer_refit": false,
+      "train_tokens_changed": false,
+      "dev_target_tokens_changed": false,
+      "observation_targets_changed": false,
+      "sequence_contexts_changed": true,
+      "evaluation_caveat": "Same dev tokens and observation targets, new conditioning contexts; cross-context NLL/KL is not a parameterization-only comparison."
+    },
+    "repack_code_hashes": {
+      "gpt2_project.py": "59118bc51b3667e4a021625b03c8c1e2e5c2032f2bbf6c9364fb205afa1a91cf",
+      "gpt2_gpu_pilot.py": "8aa7ed776b1cfec8505763987b1ae149e418d02a14730c8cb1825608394ccb60",
+      "evaluate_gpt2_pilot.py": "41077ffba84f5965fec0b3bae09cf745067fc37fd2091b17156d751ad661f7c5",
+      "gpt2_sp_baseline.py": "7017260e0f8099bfac1602bbf4c266ba6e17eef22961c7aacdb9554e6b94f9bd",
+      "prepare_lm_assets.py": "bee1109f7fc50af0df0042c03876a2ba2ebd0bbc77838aef7dfc1525269e8841",
+      "full_strict_small_assets.py": "6344abe046fc390dfec10ad4ffd162e9dd878231368d7d030ade39e03dca352a",
+      "full_strict_small_pilot.py": "9fdcff0a75b5464ad87b2e471541e1da1e2a4a310f631f7f2e0b7d13c72e541e",
+      "full_strict_small_train.py": "6335992e15d39c02373a28b922523bfd3035bbb60a95a690e71ed7a2cf9a9620",
+      "repack_ctx256.py": "01df7910b347db1bc29ece01bff9a061b827fc3adc42c534d071edbf87776a1a"
+    }
+  },
+  "config": {
+    "vocab_size": 16384,
+    "context_length": 256,
+    "sequences_per_update": 32,
+    "epochs": 5,
+    "validation_tokens_per_pool": 131072,
+    "observations_per_pool": 512,
+    "data_seed": 20261115,
+    "order_seed": 202,
+    "eval_seed": 303
+  },
+  "special_token_ids": {
+    "<|pad|>": 0,
+    "<|unk|>": 1,
+    "<|bos|>": 2,
+    "<|eos|>": 3
+  },
+  "tokenizer_sha256": "fd3ec1c21da10a67a462cc08cfb48162b0d5fd235dfddcb1e6fd9ee95228affc",
+  "source_statistics": {
+    "aochildes": {
+      "pool": "A",
+      "raw_lines": 80000,
+      "raw_words": 439002,
+      "empty": 0,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 80000,
+      "retained_words": 439002
+    },
+    "bnc_spoken": {
+      "pool": "A",
+      "raw_lines": 90000,
+      "raw_words": 860912,
+      "empty": 68,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 89932,
+      "retained_words": 860912
+    },
+    "switchboard": {
+      "pool": "A",
+      "raw_lines": 15740,
+      "raw_words": 116131,
+      "empty": 0,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 15740,
+      "retained_words": 116131
+    },
+    "open_subtitles": {
+      "pool": "A",
+      "raw_lines": 528000,
+      "raw_words": 3088783,
+      "empty": 604,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 527396,
+      "retained_words": 3088783
+    },
+    "qed": {
+      "pool": "A",
+      "raw_lines": 100000,
+      "raw_words": 1040064,
+      "empty": 41,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 99959,
+      "retained_words": 1040064
+    },
+    "cbt": {
+      "pool": "B",
+      "raw_lines": 26000,
+      "raw_words": 570860,
+      "empty": 0,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 26000,
+      "retained_words": 570860
+    },
+    "children_stories": {
+      "pool": "B",
+      "raw_lines": 6000,
+      "raw_words": 342801,
+      "empty": 268,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 5732,
+      "retained_words": 342801
+    },
+    "gutenberg": {
+      "pool": "B",
+      "raw_lines": 120000,
+      "raw_words": 990801,
+      "empty": 25497,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 94503,
+      "retained_words": 990801
+    },
+    "wikipedia": {
+      "pool": "B",
+      "raw_lines": 25000,
+      "raw_words": 993181,
+      "empty": 5385,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 19615,
+      "retained_words": 993181
+    },
+    "simple_wikipedia": {
+      "pool": "B",
+      "raw_lines": 68000,
+      "raw_words": 1520568,
+      "empty": 11383,
+      "blimp_overlap_removed": 0,
+      "retained_lines": 56617,
+      "retained_words": 1520568
+    }
+  },
+  "source_target_tokens": {
+    "aochildes": 572815,
+    "bnc_spoken": 1196330,
+    "switchboard": 174258,
+    "open_subtitles": 4954553,
+    "qed": 1513186,
+    "cbt": 667627,
+    "children_stories": 442847,
+    "gutenberg": 1541784,
+    "wikipedia": 1497173,
+    "simple_wikipedia": 2313161
+  },
+  "pools": {
+    "A": {
+      "target_tokens": 8411142,
+      "batches": 1027,
+      "padding_targets": 2042,
+      "words": 5544892
+    },
+    "B": {
+      "target_tokens": 6462592,
+      "batches": 789,
+      "padding_targets": 896,
+      "words": 4418211
+    }
+  },
+  "train_target_tokens_total": 14873734,
+  "raw_words": 9963103,
+  "retained_words": 9963103,
+  "updates_per_epoch": 1816,
+  "updates_total": 9080,
+  "full_batch_targets": 8192,
+  "switch_updates_within_epoch": {
+    "a_then_b": 1027,
+    "b_then_a": 789
+  },
+  "tokenizer_fit_all_retained_training_text": true,
+  "all_training_tokens_retained": true,
+  "natural_train_repetition_preserved": true,
+  "blanket_holdout_line_deduplication": false,
+  "holdout_overlap_audit": "Not performed: official splits retained; common-line overlap not blanket-deleted.",
+  "observation_positions": 1024,
+  "confirmation_scored": false,
+  "test_scored": false,
+  "text_unit": "Source lines may be partial documents; EOS is a text-unit boundary, not a guaranteed document boundary.",
+  "validation_sampling": "Seeded uniformly shuffled nonempty dev lines within each pool, fixed token cap; not full-dev evaluation.",
+  "training_interface": "FullStrictSmallData; inputs uint16, targets int32 with -100 mask; tail batches have fewer valid targets.",
+  "lineage": {
+    "parent_asset_id": "c5255a296823f730",
+    "parent_bundle_sha256": "e9e06554115fc2cc7867d68a36492145b78d06a306c1644e8258f36078812a0c",
+    "parent_file_manifest_sha256": "77512c15a3bf0f2f3c2d0834d8ac484a5261b39a9a3dbbfe44e8f3c312bae770",
+    "transformation": "Repack identical train/dev target streams as 32x256; remap the same observation targets to new sequence boundaries.",
+    "tokenizer_refit": false,
+    "train_tokens_changed": false,
+    "dev_target_tokens_changed": false,
+    "observation_targets_changed": false,
+    "sequence_contexts_changed": true,
+    "evaluation_caveat": "Same dev tokens and observation targets, new conditioning contexts; cross-context NLL/KL is not a parameterization-only comparison."
+  },
+  "validation_storage": "Same sampled target stream repacked into 256-token sequences.",
+  "observation_sampling": "Same original 1024 target offsets, remapped without resampling; new prefixes may have length1..256.",
+  "bundle_sha256": "928c41f04579c261087ec5e5c05c217993b41a57fcc39ff4b3c4afb56ca4f066",
+  "bundle_bytes": 118031005,
+  "file_manifest_sha256": "629b658702bf141a82f990dd0c9b16af54d8f6a5482f8ce044382d8093a59127",
+  "verification": {
+    "status": "PASS",
+    "asset_id": "a42987ea3051d68a",
+    "train_targets": {
+      "A": 8411142,
+      "B": 6462592
+    },
+    "updates_per_epoch": 1816,
+    "all_tokens_retained_once": true,
+    "same_batches_in_all_orders": true,
+    "padding_mask_and_observations_verified": true,
+    "tokenizer_refit": false,
+    "all_train_and_dev_target_tokens_identical": true,
+    "blimp_split_unchanged": true,
+    "same_observation_targets_without_resampling": true,
+    "observation_prefixes_remapped_and_verified": true,
+    "parent_first_five_batch_id_schedules_identical": true,
+    "sequence_contexts_changed": true
+  }
+}

@@ -1,0 +1,7 @@
+# Direct pins from Tasks 40, 41 and 46. The runtime provided PyTorch separately.
+transformers==4.51.3
+huggingface-hub==0.30.2
+safetensors==0.5.3
+tokenizers==0.21.4
+regex==2024.11.6
+mup==1.0.0
