@@ -1,0 +1,5 @@
+scheme,seed,dev_nll_threshold,target_tokens_millions,training_minutes,source
+sp_adamw,33,4.8,26.8,20.6,Final report table (rounded)
+sp_muon,33,4.8,11.9,10.4,Final report table (rounded)
+mup_adamw,33,4.8,32.7,25.2,Final report table (rounded)
+mup_muon,33,4.8,11.9,10.4,Final report table (rounded)
