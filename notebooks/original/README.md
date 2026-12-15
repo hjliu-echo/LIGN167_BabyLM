@@ -1,6 +1,6 @@
 # Historical Colab source
 
-The code and Markdown cell sources are preserved. Outputs, execution counts
+These archival copies translate the Markdown and runtime messages into English. The training logic, embedded source modules and experiment settings are unchanged. Outputs, execution counts
 and runtime metadata were cleared before publication. The original cells
 contain embedded Python modules, Google Drive paths, installation commands
 and checks against previous internal runs. They are provided for inspection.
